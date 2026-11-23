@@ -11,6 +11,7 @@
 #include "Components/Input/WarriorInputComponent.h"
 #include "WarriorGameplayTags.h"
 #include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
+#include "Components/Combat/HeroCombatComponent.h"
 
 #include "WarriorDebugHelper.h"
 
@@ -39,6 +40,8 @@ AWarriorHeroCharacter::AWarriorHeroCharacter()
 	MovementComponent->RotationRate = FRotator(0.f, 500.f, 0.f);
 	MovementComponent->MaxWalkSpeed = 400.f;
 	MovementComponent->BrakingDecelerationWalking = 2000.f;
+	
+	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>("HeroCombatComponent");
 	
 }
 

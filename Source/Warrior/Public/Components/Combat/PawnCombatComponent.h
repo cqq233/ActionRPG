@@ -30,7 +30,7 @@ public:
 	
 public:
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Warrior|Combat")
+	UPROPERTY(BlueprintReadWrite, Category = "Warrior|Combat")
 	FGameplayTag CurrentEquippedWeaponTag;
 
 private:

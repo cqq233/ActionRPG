@@ -14,6 +14,18 @@ void UDataAsset_StartUpDataBase::GiveToAbilitySystemComponent(UWarriorAbilitySys
 	GrantAbility(ActivateOnGivenAbilities, InASCToGive, ApplyLevel);
 	
 	GrantAbility(ReactivateOnGivenAbilities, InASCToGive, ApplyLevel);
+	
+	if (!StartUpGameplayEffects.IsEmpty())
+	{
+		for (const auto& EffectClass : StartUpGameplayEffects)
+		{
+			if (!EffectClass) continue;
+			
+			UGameplayEffect* EffectCDO = EffectClass->GetDefaultObject<UGameplayEffect>();
+			
+			InASCToGive->ApplyGameplayEffectToSelf(EffectCDO, ApplyLevel, InASCToGive->MakeEffectContext());
+		}
+	}
 }
 
 void UDataAsset_StartUpDataBase::GrantAbility(const TArray<TSubclassOf<UWarriorGameplayAbility>>& InAbilitiesToGive,

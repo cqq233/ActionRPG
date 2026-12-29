@@ -18,7 +18,8 @@ public class Warrior : ModuleRules
 			"GameplayTags",
 			"EnhancedInput",
 			"GameplayAbilities",
-			"GameplayTasks"
+			"GameplayTasks",
+			"GameplayCameras"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });

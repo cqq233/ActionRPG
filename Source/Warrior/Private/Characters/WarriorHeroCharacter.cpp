@@ -12,10 +12,11 @@
 #include "WarriorGameplayTags.h"
 #include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
 #include "Components/Combat/HeroCombatComponent.h"
-
+#include "Components/UI/HeroUIComponent.h"
+#include "AbilitySystem/WarriorAbilitySystemComponent.h"
 
 #include "WarriorDebugHelper.h"
-#include "AbilitySystem/WarriorAbilitySystemComponent.h"
+
 
 
 AWarriorHeroCharacter::AWarriorHeroCharacter()
@@ -44,6 +45,7 @@ AWarriorHeroCharacter::AWarriorHeroCharacter()
 	
 	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>("HeroCombatComponent");
 	
+	HeroUIComponent = CreateDefaultSubobject<UHeroUIComponent>("HeroUIComponent");
 }
 
 void AWarriorHeroCharacter::BeginPlay()
@@ -86,6 +88,21 @@ void AWarriorHeroCharacter::PossessedBy(AController* NewController)
 		}
 	}
 	
+}
+
+UPawnCombatComponent* AWarriorHeroCharacter::GetPawnCombatCompon() const
+{
+	return HeroCombatComponent;
+}
+
+UPawnUIComponent* AWarriorHeroCharacter::GetPawnUIComponent() const
+{
+	return HeroUIComponent;
+}
+
+UHeroUIComponent* AWarriorHeroCharacter::GetHeroUIComponent() const
+{
+	return HeroUIComponent;
 }
 
 void AWarriorHeroCharacter::Input_Move(const FInputActionValue& InputActionValue)

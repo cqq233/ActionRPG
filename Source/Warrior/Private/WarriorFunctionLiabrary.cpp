@@ -3,6 +3,8 @@
 #include "WarriorFunctionLiabrary.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystem/WarriorAbilitySystemComponent.h"
+#include "Interface/PawnCombatInterface.h"
+
 UWarriorAbilitySystemComponent* UWarriorFunctionLiabrary::NativeGetWarriorASCFromActor(AActor* InActor)
 {
 	check(InActor);
@@ -52,4 +54,26 @@ void UWarriorFunctionLiabrary::BP_DoesActorHaveTag(AActor* InActor, FGameplayTag
 	OutConfirmType = NativeDoesActorHaveTag(InActor, TagToCheck) ? EWarriorConfirmType::Yes : EWarriorConfirmType::No;
 	
 	
+}
+
+UPawnCombatComponent* UWarriorFunctionLiabrary::NativeGetPawnCombatComponentFromActor(AActor* InActor)
+{
+	check(InActor)
+	
+	if (auto PawnCombatInterface =  Cast<IPawnCombatInterface>(InActor))
+	{
+		return PawnCombatInterface->GetPawnCombatCompon();
+	}
+	
+	return nullptr;
+	
+}
+
+UPawnCombatComponent* UWarriorFunctionLiabrary::BP_GetPawnCombatComponentFromActor(AActor* InActor,
+	EWarriorValidType& OutVaildType)
+{
+	auto Component = NativeGetPawnCombatComponentFromActor(InActor);
+	OutVaildType = Component ? EWarriorValidType::Valid : EWarriorValidType::Invalid;
+	
+	return Component;
 }
